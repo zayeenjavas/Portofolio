@@ -59,7 +59,16 @@
     "airaDesc": "Modern digital storefront and online booking system — customers check pricing, pickup/delivery schedules, and outlet locations without manual chatting.",
     "airaMetric": "Automated Pickup Booking",
     "liveDemo": "View Product",
-    "repo": "Repository"
+    "repo": "Repository",
+    "statement": "As A Fullstack Product Developer, I Go Beyond Making Websites Look Good. I Design And Engineer Products That Solve Real Problems And Drive Business Growth.",
+    "laurel1Val": "3+",
+    "laurel1Label": "Live Production Apps",
+    "laurel2Val": "5.0 ★",
+    "laurel2Label": "Client Satisfaction",
+    "laurel3Val": "2–4 Wks",
+    "laurel3Label": "Average Delivery",
+    "laurel4Val": "24/7",
+    "laurel4Label": "AI & Payment Ready"
   },
   "services": {
     "s1Title": "Web App Development",

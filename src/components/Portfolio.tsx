@@ -3,8 +3,9 @@ import { motion } from "motion/react";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
-  ArrowUpRightIcon,
   LockIcon,
+  RadioIcon,
+  SparklesIcon,
 } from "lucide-react";
 import { useTranslation } from "@/providers/language-provider";
 
@@ -15,49 +16,136 @@ const PROJECTS = [
   {
     id: "sabana",
     nameKey: "portfolio.sabanaName",
-    catKey: "portfolio.sabanaCat",
     descKey: "portfolio.sabanaDesc",
     metricKey: "portfolio.sabanaMetric",
     url: "https://sabana-adventure.vercel.app/",
     isPrivate: true,
-    bg: "bg-gradient-to-b from-[#0b261d] via-[#123d2f] to-[#081611]",
-    badge: "PWA · A26-CS204",
+    cardGradient: "bg-gradient-to-b from-[#9ff5ea] via-[#d7faf5] to-[#f4fdfb]",
+    accent: "#0f766e",
+    badge: "A26-CS204",
   },
   {
     id: "scholarify",
     nameKey: "portfolio.scholarifyName",
-    catKey: "portfolio.scholarifyCat",
     descKey: "portfolio.scholarifyDesc",
     metricKey: "portfolio.scholarifyMetric",
     url: "https://scholarify.id/",
-    repoUrl:
-      "https://github.com/ZayeenJavas313/Company-Profile---Scholarify-Academy/tree/main/landing-page",
-    bg: "bg-gradient-to-b from-[#0b1f3a] via-[#123564] to-[#081326]",
-    badge: "Next.js · SNBT",
+    cardGradient: "bg-gradient-to-b from-[#b8dcff] via-[#e2f0ff] to-[#f6faff]",
+    accent: "#1d4ed8",
+    badge: "SNBT CBT",
   },
   {
     id: "aira",
     nameKey: "portfolio.airaName",
-    catKey: "portfolio.airaCat",
     descKey: "portfolio.airaDesc",
     metricKey: "portfolio.airaMetric",
     url: "https://aira-dry-cleaning.vercel.app/",
-    repoUrl: "https://github.com/ZayeenJavas313/Aira-Dry-Cleaning",
-    bg: "bg-gradient-to-b from-[#1f1638] via-[#32225a] to-[#120d22]",
-    badge: "React · Booking",
+    cardGradient: "bg-gradient-to-b from-[#f5dec4] via-[#fbf1e4] to-[#fffaf4]",
+    accent: "#9a3412",
+    badge: "Booking",
   },
   {
     id: "custom",
     nameKey: "pricing.card3Title",
-    catKey: "pricing.card3Tag",
     descKey: "pricing.card3Subtitle",
     metricKey: "pricing.card3Price",
     url: WHATSAPP_URL,
-    bg: "bg-gradient-to-b from-[#2b1d0e] via-[#4a3116] to-[#171008]",
-    badge: "Custom · 2–4 Weeks",
+    cardGradient: "bg-gradient-to-b from-[#dfd6ff] via-[#efeaff] to-[#faf8ff]",
+    accent: "#5b21b6",
+    badge: "2–4 Weeks",
     isCta: true,
   },
 ];
+
+function LayeredDeviceMockup({
+  title,
+  metric,
+  badge,
+  accent,
+}: {
+  title: string;
+  metric: string;
+  badge: string;
+  accent: string;
+}) {
+  return (
+    <div className="relative flex h-44 w-full items-end justify-center overflow-hidden pt-4">
+      {/* Left tilted screen */}
+      <div className="w-24 -translate-x-2 translate-y-3 rounded-t-2xl border border-black/10 bg-white/90 p-2 shadow-md">
+        <div className="h-1.5 w-8 rounded-full bg-black/15" />
+        <div className="mt-2 h-14 rounded-lg bg-[#f3f4f6]" />
+        <div className="mt-1.5 h-2 w-12 rounded-full bg-black/10" />
+      </div>
+
+      {/* Center prominent phone screen */}
+      <div className="relative z-10 w-36 -mx-3 rounded-t-2xl border border-black/15 bg-white p-2.5 shadow-xl">
+        <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-black/15" />
+        <div className="flex items-center justify-between">
+          <span
+            className="rounded-full px-1.5 py-0.5 text-[8px] font-semibold text-white"
+            style={{ backgroundColor: accent }}
+          >
+            {badge}
+          </span>
+          <span className="size-1.5 rounded-full bg-[#16a34a]" />
+        </div>
+        <div className="mt-2 truncate text-[10px] font-bold text-[#010101]">
+          {title}
+        </div>
+        <div className="truncate text-[8px] text-[#52525b]">{metric}</div>
+        <div className="mt-2 grid grid-cols-2 gap-1">
+          <div className="h-10 rounded-md bg-[#f3f4f6]" />
+          <div className="h-10 rounded-md bg-[#f3f4f6]" />
+        </div>
+      </div>
+
+      {/* Right tilted screen */}
+      <div className="w-24 translate-x-2 translate-y-3 rounded-t-2xl border border-black/10 bg-white/90 p-2 shadow-md">
+        <div className="h-1.5 w-8 rounded-full bg-black/15" />
+        <div className="mt-2 space-y-1.5">
+          <div className="h-4 rounded bg-[#f3f4f6]" />
+          <div className="h-4 rounded bg-[#f3f4f6]" />
+          <div className="h-4 rounded bg-[#f3f4f6]" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LaurelStatCard({
+  value,
+  label,
+  delay,
+}: {
+  value: string;
+  label: string;
+  delay: number;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
+      className="flex flex-col items-center justify-center rounded-2xl border border-[#e9eaef] bg-white px-4 py-6 text-center shadow-xs"
+    >
+      <div className="flex items-center gap-2 text-[#010101]">
+        {/* Left laurel leaf */}
+        <svg viewBox="0 0 24 44" className="h-9 w-5 text-[#d4d4d8]" fill="currentColor">
+          <path d="M18 40C10 34 6 24 8 12C10 18 12 24 16 28C13 21 12 13 15 5C9 12 5 22 7 33C8 37 12 40 18 40Z" />
+        </svg>
+        <span className="text-2xl font-semibold tracking-tight text-[#010101] sm:text-3xl">
+          {value}
+        </span>
+        {/* Right laurel leaf */}
+        <svg viewBox="0 0 24 44" className="h-9 w-5 -scale-x-100 text-[#d4d4d8]" fill="currentColor">
+          <path d="M18 40C10 34 6 24 8 12C10 18 12 24 16 28C13 21 12 13 15 5C9 12 5 22 7 33C8 37 12 40 18 40Z" />
+        </svg>
+      </div>
+      <div className="mt-2 text-xs font-medium text-[#52525b]">{label}</div>
+    </motion.div>
+  );
+}
 
 export function Portfolio() {
   const { t } = useTranslation();
@@ -67,12 +155,10 @@ export function Portfolio() {
   const startXRef = useRef(0);
 
   const stepTo = (nextIdx: number) => {
-    const clamped = Math.max(0, Math.min(PROJECTS.length - 1, nextIdx));
-    setActiveIndex(clamped);
+    setActiveIndex(Math.max(0, Math.min(PROJECTS.length - 1, nextIdx)));
   };
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    // Allow clicking buttons/links inside cards without hijacking
     if ((e.target as HTMLElement).closest("a, button")) return;
     setIsDragging(true);
     startXRef.current = e.clientX;
@@ -98,12 +184,18 @@ export function Portfolio() {
   return (
     <section id="work" className="overflow-hidden bg-[#fafafa] py-24 sm:py-32">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <div className="flex flex-col items-center text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col items-center text-center"
+        >
           <h2 className="max-w-3xl text-3xl font-medium leading-[1.12] tracking-[-0.03em] text-[#010101] sm:text-[52px]">
             {t("portfolio.title")}
           </h2>
 
-          {/* Controls + DRAG Pill */}
+          {/* Controls + DRAG indicator */}
           <div className="mt-6 flex items-center gap-3">
             <button
               type="button"
@@ -127,17 +219,17 @@ export function Portfolio() {
               <ArrowRightIcon className="size-4" />
             </button>
           </div>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Curved Arc-Tilted Card Deck (Orbix Studio style) */}
+      {/* Curved Arc-Tilted Bright Pastel Card Deck matching Video 00:05–00:11 */}
       <div
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         className={[
-          "relative mx-auto mt-12 flex h-[500px] w-full max-w-[1440px] items-center justify-center touch-pan-y sm:h-[540px]",
+          "relative mx-auto mt-12 flex h-[470px] w-full max-w-[1440px] items-center justify-center touch-pan-y sm:h-[510px]",
           isDragging ? "cursor-grabbing select-none" : "cursor-grab",
         ].join(" ")}
       >
@@ -174,81 +266,77 @@ export function Portfolio() {
                   : { type: "spring", stiffness: 260, damping: 26 }
               }
               style={{ zIndex }}
-              className={`absolute flex h-[450px] w-[300px] flex-col justify-between overflow-hidden rounded-[28px] border border-white/15 p-6 text-white shadow-2xl sm:h-[490px] sm:w-[340px] sm:p-7 ${project.bg}`}
+              className={`absolute flex h-[430px] w-[308px] flex-col justify-between overflow-hidden rounded-[28px] border border-black/8 px-5 pt-6 pb-5 text-[#010101] shadow-xl sm:h-[465px] sm:w-[345px] ${project.cardGradient}`}
             >
-              {/* Top Pill + Title + Description */}
-              <div className="text-center">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md">
-                  <span className="inline-block size-1.5 rounded-full bg-[#3fd17a]" />
-                  <span>Live Now</span>
-                  {project.isPrivate && <LockIcon className="ml-0.5 size-2.5 opacity-80" />}
+              {/* Top Red Broadcast Pill + White "Live Now" Pill */}
+              <div className="flex flex-col items-center text-center">
+                <div className="inline-flex items-center gap-1.5">
+                  <span className="flex size-7 items-center justify-center rounded-full bg-[#ef4444] text-white shadow-sm">
+                    <RadioIcon className="size-3.5" />
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#010101] shadow-sm">
+                    <span>Live Now</span>
+                    {project.isPrivate && <LockIcon className="size-2.5 text-[#52525b]" />}
+                  </span>
                 </div>
 
-                <h3 className="mt-4 text-2xl font-semibold tracking-[-0.02em] text-white">
+                <h3 className="mt-4 text-2xl font-semibold tracking-[-0.02em] text-[#010101]">
                   {t(project.nameKey)}
                 </h3>
 
-                <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-white/75 sm:text-sm">
+                <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#010101]/75 sm:text-sm">
                   {t(project.descKey)}
                 </p>
               </div>
 
-              {/* Center Device / UI Mockup Preview */}
-              <div className="my-4 flex flex-1 items-center justify-center">
-                <div className="w-full max-w-[230px] rounded-2xl border border-white/15 bg-black/35 p-3.5 shadow-xl backdrop-blur-md">
-                  <div className="flex items-center justify-between">
-                    <div className="flex gap-1">
-                      <span className="size-2 rounded-full bg-white/25" />
-                      <span className="size-2 rounded-full bg-white/25" />
-                      <span className="size-2 rounded-full bg-white/25" />
-                    </div>
-                    <span className="rounded-full bg-white/15 px-2 py-0.5 text-[9px] font-medium text-white">
-                      {project.badge}
-                    </span>
-                  </div>
+              {/* Layered 3-Device UI Mockup + Floating White "View Product" Pill */}
+              <div className="relative mt-auto flex flex-col items-center">
+                <LayeredDeviceMockup
+                  title={t(project.nameKey)}
+                  metric={t(project.metricKey)}
+                  badge={project.badge}
+                  accent={project.accent}
+                />
 
-                  <div className="mt-3 text-xs font-semibold text-white">
-                    {t(project.metricKey)}
-                  </div>
-                  <div className="mt-1 text-[10px] text-white/60">
-                    {t(project.catKey)}
-                  </div>
-
-                  <div className="mt-3 grid grid-cols-3 gap-1.5">
-                    <div className="h-9 rounded-lg bg-white/10" />
-                    <div className="h-9 rounded-lg bg-white/10" />
-                    <div className="h-9 rounded-lg bg-white/10" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom Centered White Pill CTA */}
-              <div className="flex items-center justify-center gap-2">
                 <a
                   href={project.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-5 text-xs font-semibold text-[#010101] shadow-lg transition-transform hover:scale-105"
+                  className="orbix-shadow relative z-20 -mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-[#010101] transition-transform hover:scale-105"
                 >
                   <span>
                     {project.isCta ? t("pricing.cta") : t("portfolio.liveDemo")}
                   </span>
-                  <ArrowUpRightIcon className="size-3.5" />
+                  <SparklesIcon className="size-3.5" />
                 </a>
-                {project.repoUrl && (
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-10 items-center rounded-full border border-white/25 bg-white/10 px-4 text-xs font-medium text-white backdrop-blur-md transition-colors hover:bg-white/20"
-                  >
-                    {t("portfolio.repo")}
-                  </a>
-                )}
               </div>
             </motion.article>
           );
         })}
+      </div>
+
+      {/* Editorial Statement + 4 Laurel-Wreath Stat Cards matching Video 00:12–00:14 */}
+      <div className="mx-auto mt-20 max-w-4xl px-5 text-center sm:mt-24">
+        <motion.h3
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="text-2xl font-medium leading-[1.2] tracking-[-0.03em] text-[#010101] sm:text-4xl"
+        >
+          {t("portfolio.statement")}
+        </motion.h3>
+
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {[1, 2, 3, 4].map((i, idx) => (
+            <LaurelStatCard
+              key={i}
+              value={t(`portfolio.laurel${i}Val`)}
+              label={t(`portfolio.laurel${i}Label`)}
+              delay={idx * 0.08}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,10 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRightIcon, GlobeIcon, StarIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import {
+  GlobeIcon,
+  MailIcon,
+  StarIcon,
+} from "lucide-react";
 import { LogoCloud } from "@/components/ui/logo-cloud";
 import { useTranslation } from "@/providers/language-provider";
 
@@ -23,6 +27,14 @@ export function Hero() {
   const badges = [t("hero.badge1"), t("hero.badge2"), t("hero.badge3")];
   const [badgeIdx, setBadgeIdx] = useState(0);
 
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const meadowY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 40]);
+
   useEffect(() => {
     const timer = setInterval(() => {
       setBadgeIdx((prev) => (prev + 1) % badges.length);
@@ -34,58 +46,58 @@ export function Hero() {
     <>
       {/* Full-bleed Sky & Meadow Hero matching Orbix Studio */}
       <section
+        ref={heroRef}
         id="home"
-        className="relative flex min-h-[760px] flex-col items-center justify-center overflow-hidden bg-[#f3f4f6] px-5 pt-28 pb-24 text-center sm:min-h-[860px]"
+        className="relative flex min-h-[780px] flex-col items-center justify-center overflow-hidden bg-[#f3f4f6] px-5 pt-28 pb-28 text-center sm:min-h-[880px]"
       >
-        {/* Atmospheric Sky + Sunlit Green Meadow Backdrop */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,#d8e6f3_0%,#edf2f7_45%,#f5f7f8_68%,#a4be6b_80%,#688a35_90%,#f3f4f6_100%)]" />
+        {/* Photorealistic Sunlit Meadow & Winding River Landscape with Scroll Parallax */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,#dce8f5_0%,#edf2f7_45%,#f4f7f8_62%)]" />
+
           <motion.div
-            animate={{ x: [0, 18, 0] }}
-            transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -top-12 left-[10%] h-64 w-96 rounded-full bg-white/70 blur-3xl"
-          />
-          <motion.div
-            animate={{ x: [0, -20, 0] }}
-            transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-12 right-[8%] h-72 w-[420px] rounded-full bg-white/65 blur-3xl"
-          />
-          <svg
-            viewBox="0 0 1440 320"
-            preserveAspectRatio="none"
-            className="absolute right-0 bottom-0 left-0 h-[240px] w-full sm:h-[290px]"
+            style={{ y: meadowY }}
+            initial={{ scale: 1.08, opacity: 0.7 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-x-0 bottom-0 h-[56%] w-full sm:h-[52%]"
           >
-            <defs>
-              <linearGradient id="meadow1" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#86a947" stopOpacity="0.85" />
-                <stop offset="100%" stopColor="#f3f4f6" stopOpacity="1" />
-              </linearGradient>
-              <linearGradient id="meadow2" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#65882f" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="#f3f4f6" stopOpacity="1" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M0 110 C280 55 560 155 880 95 C1150 45 1310 95 1440 80 L1440 320 L0 320 Z"
-              fill="url(#meadow1)"
+            <img
+              src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1800&q=85&auto=format&fit=crop"
+              alt=""
+              className="h-full w-full object-cover object-center"
+              loading="eager"
             />
-            <path
-              d="M0 160 C340 120 640 200 980 145 C1210 110 1350 145 1440 135 L1440 320 L0 320 Z"
-              fill="url(#meadow2)"
-            />
-          </svg>
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#fafafa] via-[#fafafa]/80 to-transparent" />
+            {/* Top mist blend into sky */}
+            <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#eff4f8] via-[#eff4f8]/75 to-transparent" />
+            {/* Bottom fade into #fafafa */}
+            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#fafafa] via-[#fafafa]/85 to-transparent" />
+          </motion.div>
+
+          {/* Drifting soft clouds */}
+          <motion.div
+            animate={{ x: [0, 22, 0] }}
+            transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute -top-10 left-[8%] h-64 w-96 rounded-full bg-white/75 blur-3xl"
+          />
+          <motion.div
+            animate={{ x: [0, -24, 0] }}
+            transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-12 right-[8%] h-72 w-[420px] rounded-full bg-white/70 blur-3xl"
+          />
         </div>
 
-        {/* Centered Hero Content with staggered entrance */}
+        {/* Centered Hero Content with Initial Load Staggered Reveal */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          style={{ y: contentY }}
           className="relative z-10 mx-auto flex max-w-4xl flex-col items-center"
         >
-          {/* Rotating Frosted Pill Badge */}
-          <div className="inline-flex h-8 items-center gap-2 overflow-hidden rounded-full border border-[#e9eaef] bg-white/85 px-4 text-xs font-medium text-[#010101] shadow-sm backdrop-blur-md">
+          {/* 1. Rotating Frosted Pill Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            className="inline-flex h-8 items-center gap-2 overflow-hidden rounded-full border border-[#e9eaef] bg-white/90 px-4 text-xs font-medium text-[#010101] shadow-sm backdrop-blur-md"
+          >
             <GlobeIcon className="size-3.5 shrink-0 text-[#52525b]" />
             <AnimatePresence mode="wait">
               <motion.span
@@ -98,18 +110,35 @@ export function Hero() {
                 {badges[badgeIdx]}
               </motion.span>
             </AnimatePresence>
-          </div>
+          </motion.div>
 
-          <h1 className="mt-6 text-4xl font-medium leading-[1.08] tracking-[-0.035em] text-[#010101] sm:text-5xl md:text-[64px]">
+          {/* 2. H1 */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-6 text-4xl font-medium leading-[1.08] tracking-[-0.035em] text-[#010101] sm:text-5xl md:text-[64px]"
+          >
             {t("hero.title")}
-          </h1>
+          </motion.h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#010101]/70 sm:text-lg">
+          {/* 3. Subheadline */}
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-5 max-w-2xl text-base leading-relaxed text-[#010101]/75 sm:text-lg"
+          >
             {t("hero.subtitle")}
-          </p>
+          </motion.p>
 
-          {/* Rating / Trust Signal */}
-          <div className="mt-6 flex items-center gap-2.5 text-sm font-medium text-[#010101]">
+          {/* 4. Rating / Trust Signal */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-6 flex items-center gap-2.5 text-sm font-medium text-[#010101]"
+          >
             <span className="flex size-6 items-center justify-center rounded-full bg-[#0f766e] text-xs font-bold text-white">
               A
             </span>
@@ -120,10 +149,15 @@ export function Hero() {
               ))}
             </div>
             <span className="text-xs text-[#52525b]">{t("hero.ratingSub")}</span>
-          </div>
+          </motion.div>
 
-          {/* Dual Pill CTAs */}
-          <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+          {/* 5. Dual Pill CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-8 flex w-full max-w-xs flex-col items-center justify-center gap-3 sm:max-w-none sm:w-auto sm:flex-row"
+          >
             <a
               href="#pricing"
               className="orbix-shadow inline-flex h-12 w-full items-center justify-center rounded-full bg-[#010101] px-7 text-sm font-medium text-white transition-transform hover:-translate-y-0.5 sm:w-auto"
@@ -138,7 +172,7 @@ export function Hero() {
             >
               {t("hero.ctaSecondary")}
             </a>
-          </div>
+          </motion.div>
         </motion.div>
       </section>
 
@@ -152,10 +186,10 @@ export function Hero() {
         </div>
       </section>
 
-      {/* Value Track Section (#F9FAFA) */}
+      {/* Value Track Section (#F9FAFA) matching Screenshot 2 */}
       <section className="bg-[#f9fafa] py-20 sm:py-28">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
@@ -168,7 +202,7 @@ export function Hero() {
             {t("value.subtitle")}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 flex justify-center">
             <a
               href="#pricing"
               className="orbix-shadow inline-flex h-12 items-center justify-center rounded-full bg-[#010101] px-7 text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
@@ -177,32 +211,54 @@ export function Hero() {
             </a>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-[#52525b]">
-            <span>{t("value.socialsLabel")}:</span>
-            <a
-              href="https://github.com/zayeenjavas"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[#010101] hover:underline"
-            >
-              GitHub <ArrowUpRightIcon className="size-3" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/ahmadznaim/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[#010101] hover:underline"
-            >
-              LinkedIn <ArrowUpRightIcon className="size-3" />
-            </a>
-            <a
-              href="https://www.instagram.com/ahmaadznaeem/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[#010101] hover:underline"
-            >
-              Instagram <ArrowUpRightIcon className="size-3" />
-            </a>
+          <div className="mt-10 flex flex-col items-center gap-3">
+            <span className="text-xs font-medium text-[#52525b]">
+              {t("value.socialsLabel")}
+            </span>
+            <div className="flex items-center justify-center gap-3">
+              <a
+                href="https://github.com/zayeenjavas"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="flex size-10 items-center justify-center rounded-full border border-[#e9eaef] bg-white text-[#010101] shadow-sm transition-transform hover:-translate-y-0.5"
+              >
+                <svg className="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.26 5.69.41.35.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.instagram.com/ahmaadznaeem/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="flex size-10 items-center justify-center rounded-full border border-[#e9eaef] bg-white text-[#010101] shadow-sm transition-transform hover:-translate-y-0.5"
+              >
+                <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/ahmadznaim/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="flex size-10 items-center justify-center rounded-full border border-[#e9eaef] bg-white text-[#010101] shadow-sm transition-transform hover:-translate-y-0.5"
+              >
+                <svg className="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
+              </a>
+              <a
+                href="mailto:ahmdnaim3@gmail.com"
+                aria-label="Email"
+                className="flex size-10 items-center justify-center rounded-full border border-[#e9eaef] bg-white text-[#010101] shadow-sm transition-transform hover:-translate-y-0.5"
+              >
+                <MailIcon className="size-4" />
+              </a>
+            </div>
           </div>
         </motion.div>
       </section>

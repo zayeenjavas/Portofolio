@@ -59,7 +59,16 @@
     "airaDesc": "Website bisnis dan sistem booking online — pelanggan bisa cek harga, jadwal pickup/delivery, dan lokasi tanpa chat manual.",
     "airaMetric": "Booking Pickup Otomatis",
     "liveDemo": "Lihat Produk",
-    "repo": "Repo"
+    "repo": "Repo",
+    "statement": "Sebagai Fullstack Product Developer, Saya Tidak Sekadar Membuat Tampilan Bagus. Saya Merancang dan Membangun Produk yang Menyelesaikan Masalah Nyata dan Mendorong Pertumbuhan Bisnis.",
+    "laurel1Val": "3+",
+    "laurel1Label": "Aplikasi Live Production",
+    "laurel2Val": "5.0 ★",
+    "laurel2Label": "Kepuasan Klien",
+    "laurel3Val": "2–4 Mgg",
+    "laurel3Label": "Rata-rata Rilis",
+    "laurel4Val": "24/7",
+    "laurel4Label": "Siap AI & Payment"
   },
   "services": {
     "s1Title": "Pengembangan Web App",

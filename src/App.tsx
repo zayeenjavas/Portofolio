@@ -15,8 +15,8 @@ function App() {
       <Header />
       <main className="grow">
         <Hero />
-        <ProcessSection />
         <Portfolio />
+        <ProcessSection />
         <Services />
         <Pricing />
         <TestimonialsSection />

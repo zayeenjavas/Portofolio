@@ -1,5 +1,11 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { ArrowUpRightIcon } from "lucide-react";
 import { InfiniteSlider } from "@/components/ui/infinite-slider";
 import { useTranslation } from "@/providers/language-provider";
@@ -57,35 +63,69 @@ const TABS = [
   },
 ] as const;
 
+function ScrubWord({
+  word,
+  progress,
+  range,
+}: {
+  word: string;
+  progress: MotionValue<number>;
+  range: [number, number];
+}) {
+  const opacity = useTransform(progress, range, [0.22, 1]);
+  return (
+    <motion.span style={{ opacity }} className="inline-block mr-[0.26em]">
+      {word}
+    </motion.span>
+  );
+}
+
 export function ProcessSection() {
   const { t } = useTranslation();
   const [activeId, setActiveId] = useState<string>("tab1");
   const activeTab = TABS.find((tab) => tab.id === activeId) ?? TABS[0];
 
+  const headlineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: headlineRef,
+    offset: ["start 85%", "end 45%"],
+  });
+
+  const words = t("process.headline").split(" ");
+
   return (
     <section id="process" className="overflow-hidden bg-[#010101] py-24 text-white sm:py-32">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-4xl"
+        {/* Scroll-scrubbed Word-by-Word Reveal matching Video 00:15–00:19 */}
+        <div
+          ref={headlineRef}
+          className="mx-auto flex max-w-4xl flex-col items-center py-8 text-center"
         >
-          <div className="text-sm font-medium text-white/60">
+          <span className="inline-flex rounded-full bg-[#f5f3ee] px-4 py-1.5 text-xs font-medium text-[#010101]">
             {t("process.eyebrow")}
-          </div>
-          <h2 className="mt-4 text-4xl font-normal leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl md:text-[64px]">
-            {t("process.headline")}
+          </span>
+          <h2 className="mt-6 text-4xl font-normal leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl md:text-[64px]">
+            {words.map((word, idx) => {
+              const start = idx / words.length;
+              const end = Math.min(1, start + 1 / words.length);
+              return (
+                <ScrubWord
+                  key={`${word}-${idx}`}
+                  word={word}
+                  progress={scrollYProgress}
+                  range={[start, end]}
+                />
+              );
+            })}
           </h2>
-        </motion.div>
+        </div>
 
         <div className="mt-16 border-t border-white/12 pt-14">
           <h3 className="text-2xl font-medium tracking-[-0.02em] text-white sm:text-4xl">
             {t("process.aiTitle")}
           </h3>
 
-          {/* Infinite Horizontal Tool Pill Marquee (Orbix AI Section style) */}
+          {/* Infinite Horizontal Tool Pill Marquee */}
           <div className="mt-8 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
             <InfiniteSlider gap={12} speed={35} speedOnHover={15}>
               {AI_TOOL_PILLS.map((tool) => (
