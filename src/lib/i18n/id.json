@@ -41,7 +41,46 @@
     "tab2Desc": "Merancang antarmuka responsif dan sistem komponen yang selaras dengan identitas brand Anda.",
     "tab3Desc": "Membangun frontend React/Next.js, API Node/PostgreSQL, chatbot AI, dan payment gateway.",
     "tab4Desc": "Deploy ke Vercel/cloud dengan optimasi performa, analitik, dan dukungan pasca-rilis.",
-    "cta": "Hubungi Saya"
+    "cta": "Hubungi Saya",
+    "a1Title": "Rilis Produk Dalam Hitungan Minggu",
+    "a1Desc": "Membantu founder dan bisnis merancang serta membangun produk web lebih cepat lewat sprint terarah.",
+    "a2Title": "Partner Engineering Terdedikasi",
+    "a2Desc": "Dapatkan dukungan UI/UX hingga fullstack engineering tanpa biaya rekrut tim in-house.",
+    "a3Title": "Skalakan Produk Dengan Mudah",
+    "a3Desc": "Kembangkan fitur dari landing page hingga dashboard, chatbot AI, dan payment gateway.",
+    "a4Title": "Fokus Mengembangkan Bisnis Anda",
+    "a4Desc": "Saya tangani arsitektur, kode, dan deployment agar Anda bisa fokus pada pelanggan."
+  },
+  "caseStudies": {
+    "title": "Studi Kasus Unggulan yang Mendorong Pertumbuhan Bisnis",
+    "subtitle": "Proyek terpilih di mana strategi, UI bersih, dan fullstack engineering membantu bisnis rilis lebih cepat.",
+    "viewAll": "Lihat Semua Proyek",
+    "readMore": "Lihat Produk"
+  },
+  "brandMetrics": {
+    "title": "Dirancang Untuk Kecepatan & Dampak Nyata",
+    "card1Tag": "Fullstack Studio",
+    "card1Val": "3+",
+    "card1Label": "Aplikasi Live di Production",
+    "card2Title": "Harga jelas. Tanpa kejutan.",
+    "card2Sub": "Cakupan jelas & sprint transparan.",
+    "card2Cta": "Lihat paket",
+    "card3Val": "100%",
+    "card3Label": "Rilis Tepat Waktu & Dukungan Pasca-Launch"
+  },
+  "support": {
+    "title": "Dukungan Produk Berkelanjutan Seiring Bisnis Berkembang",
+    "p1Title": "Biaya Transparan",
+    "p1Desc": "Harga proyek jelas di awal tanpa biaya tersembunyi.",
+    "p2Title": "Pengiriman Cepat",
+    "p2Desc": "Progres mingguan dengan link preview langsung untuk setiap fitur.",
+    "p3Title": "Kode Bersih & Terawat",
+    "p3Desc": "Dibangun dengan TypeScript, React, dan PostgreSQL yang mudah dikembangkan.",
+    "p4Title": "Dukungan Fleksibel",
+    "p4Desc": "Tambah fitur AI chatbot atau payment gateway kapan saja dibutuhkan."
+  },
+  "platforms": {
+    "title": "Didukung Teknologi & Platform Modern"
   },
   "portfolio": {
     "title": "Studi Kasus Unggulan yang Mendorong Pertumbuhan Bisnis",

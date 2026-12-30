@@ -41,7 +41,46 @@
     "tab2Desc": "Craft responsive, accessible interfaces and reusable component systems tailored to your brand.",
     "tab3Desc": "Ship clean React/Next.js frontends, Node/PostgreSQL APIs, AI chatbots, and payment gateways.",
     "tab4Desc": "Deploy to Vercel/cloud with performance tuning, analytics, and ongoing post-launch support.",
-    "cta": "Get in Touch"
+    "cta": "Get in Touch",
+    "a1Title": "Launch Products In Weeks",
+    "a1Desc": "I help founders and teams design and build web products faster with streamlined sprints and fast delivery.",
+    "a2Title": "Work With A Dedicated Partner",
+    "a2Desc": "Get end-to-end UI/UX and fullstack engineering support without hiring a full in-house team.",
+    "a3Title": "Scale Your Product Seamlessly",
+    "a3Desc": "Expand features from MVP landing pages to dashboards, AI chatbots, and payment gateways as you grow.",
+    "a4Title": "Focus On Growing Your Business",
+    "a4Desc": "I handle the architecture, code, and deployment so you can focus on customers and revenue."
+  },
+  "caseStudies": {
+    "title": "Featured Case Studies Driving Strong Product Growth",
+    "subtitle": "Selected builds where strategy, clean UI, and fullstack engineering helped real businesses launch and scale.",
+    "viewAll": "View All Projects",
+    "readMore": "View Product"
+  },
+  "brandMetrics": {
+    "title": "Built For Speed, Clarity & Real Impact",
+    "card1Tag": "Fullstack Studio",
+    "card1Val": "3+",
+    "card1Label": "Live Production Apps Shipped",
+    "card2Title": "Simple pricing. No surprises.",
+    "card2Sub": "Fixed scope & transparent sprints.",
+    "card2Cta": "See pricing",
+    "card3Val": "100%",
+    "card3Label": "On-Time Delivery & Post-Launch Support"
+  },
+  "support": {
+    "title": "Ongoing Product Support as You Grow, Seamlessly",
+    "p1Title": "Fixed Transparent Rate",
+    "p1Desc": "Clear project pricing upfront with zero hidden costs or surprise retainers.",
+    "p2Title": "Fast Sprint Delivery",
+    "p2Desc": "Rapid weekly progress with live preview links for every feature shipped.",
+    "p3Title": "Clean Engineering",
+    "p3Desc": "Maintainable TypeScript, React, and PostgreSQL codebases built to scale.",
+    "p4Title": "Flexible Support",
+    "p4Desc": "Scale features up or down — add AI chatbots or payments anytime."
+  },
+  "platforms": {
+    "title": "Powered by Modern Tech & Platforms"
   },
   "portfolio": {
     "title": "Featured Case Studies Driving Real Product Growth",
