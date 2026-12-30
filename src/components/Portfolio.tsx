@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowLeftIcon,
@@ -17,97 +17,263 @@ const PROJECTS = [
     id: "sabana",
     nameKey: "portfolio.sabanaName",
     descKey: "portfolio.sabanaDesc",
-    metricKey: "portfolio.sabanaMetric",
     url: "https://sabana-adventure.vercel.app/",
     isPrivate: true,
-    cardGradient: "bg-gradient-to-b from-[#9ff5ea] via-[#d7faf5] to-[#f4fdfb]",
-    accent: "#0f766e",
-    badge: "A26-CS204",
+    cardGradient: "bg-gradient-to-b from-[#8bf0e4] via-[#c7f9f2] to-[#e9fcf9]",
   },
   {
     id: "scholarify",
     nameKey: "portfolio.scholarifyName",
     descKey: "portfolio.scholarifyDesc",
-    metricKey: "portfolio.scholarifyMetric",
     url: "https://scholarify.id/",
-    cardGradient: "bg-gradient-to-b from-[#b8dcff] via-[#e2f0ff] to-[#f6faff]",
-    accent: "#1d4ed8",
-    badge: "SNBT CBT",
+    cardGradient: "bg-gradient-to-b from-[#a8d4ff] via-[#d7ebff] to-[#f1f7ff]",
   },
   {
     id: "aira",
     nameKey: "portfolio.airaName",
     descKey: "portfolio.airaDesc",
-    metricKey: "portfolio.airaMetric",
     url: "https://aira-dry-cleaning.vercel.app/",
-    cardGradient: "bg-gradient-to-b from-[#f5dec4] via-[#fbf1e4] to-[#fffaf4]",
-    accent: "#9a3412",
-    badge: "Booking",
+    cardGradient: "bg-gradient-to-b from-[#ebd1b3] via-[#f6e8d7] to-[#fcf7f0]",
   },
   {
     id: "custom",
     nameKey: "pricing.card3Title",
     descKey: "pricing.card3Subtitle",
-    metricKey: "pricing.card3Price",
     url: WHATSAPP_URL,
-    cardGradient: "bg-gradient-to-b from-[#dfd6ff] via-[#efeaff] to-[#faf8ff]",
-    accent: "#5b21b6",
-    badge: "2–4 Weeks",
+    cardGradient: "bg-gradient-to-b from-[#d2c8ff] via-[#eae4ff] to-[#f7f5ff]",
     isCta: true,
   },
 ];
 
-function LayeredDeviceMockup({
-  title,
-  metric,
-  badge,
-  accent,
+function PhoneFrame({
+  children,
+  className = "",
+  isCenter = false,
 }: {
-  title: string;
-  metric: string;
-  badge: string;
-  accent: string;
+  children: React.ReactNode;
+  className?: string;
+  isCenter?: boolean;
 }) {
   return (
-    <div className="relative flex h-44 w-full items-end justify-center overflow-hidden pt-4">
-      {/* Left tilted screen */}
-      <div className="w-24 -translate-x-2 translate-y-3 rounded-t-2xl border border-black/10 bg-white/90 p-2 shadow-md">
-        <div className="h-1.5 w-8 rounded-full bg-black/15" />
-        <div className="mt-2 h-14 rounded-lg bg-[#f3f4f6]" />
-        <div className="mt-1.5 h-2 w-12 rounded-full bg-black/10" />
+    <div
+      className={[
+        "relative overflow-hidden rounded-t-[20px] border-[3px] border-b-0 border-[#141416] bg-white shadow-xl",
+        isCenter ? "z-10 w-[138px] h-[206px] shadow-2xl" : "w-[96px] h-[168px] opacity-95",
+        className,
+      ].join(" ")}
+    >
+      {/* Dynamic Island + 9:41 Status Bar */}
+      <div className="relative z-20 flex items-center justify-between px-2.5 pt-1.5 pb-1 text-[7px] font-bold">
+        <span>9:41</span>
+        <span className="h-2.5 w-9 rounded-full bg-[#141416]" />
+        <span className="flex items-center gap-0.5">
+          <span className="inline-block h-1.5 w-2 rounded-[1px] bg-current" />
+        </span>
       </div>
+      {children}
+    </div>
+  );
+}
 
-      {/* Center prominent phone screen */}
-      <div className="relative z-10 w-36 -mx-3 rounded-t-2xl border border-black/15 bg-white p-2.5 shadow-xl">
-        <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-black/15" />
-        <div className="flex items-center justify-between">
-          <span
-            className="rounded-full px-1.5 py-0.5 text-[8px] font-semibold text-white"
-            style={{ backgroundColor: accent }}
-          >
-            {badge}
-          </span>
-          <span className="size-1.5 rounded-full bg-[#16a34a]" />
-        </div>
-        <div className="mt-2 truncate text-[10px] font-bold text-[#010101]">
-          {title}
-        </div>
-        <div className="truncate text-[8px] text-[#52525b]">{metric}</div>
-        <div className="mt-2 grid grid-cols-2 gap-1">
-          <div className="h-10 rounded-md bg-[#f3f4f6]" />
-          <div className="h-10 rounded-md bg-[#f3f4f6]" />
-        </div>
-      </div>
+function ProjectPhoneMockup({ id }: { id: string }) {
+  if (id === "sabana") {
+    return (
+      <div className="relative flex h-[215px] w-full items-end justify-center overflow-hidden pt-2">
+        <PhoneFrame className="-mr-4 translate-y-2 text-white bg-[#0c120e]">
+          <img
+            src="/images/sabana-ai.jpg"
+            alt="Sabana AI Assistant"
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+        </PhoneFrame>
 
-      {/* Right tilted screen */}
-      <div className="w-24 translate-x-2 translate-y-3 rounded-t-2xl border border-black/10 bg-white/90 p-2 shadow-md">
-        <div className="h-1.5 w-8 rounded-full bg-black/15" />
-        <div className="mt-2 space-y-1.5">
-          <div className="h-4 rounded bg-[#f3f4f6]" />
-          <div className="h-4 rounded bg-[#f3f4f6]" />
-          <div className="h-4 rounded bg-[#f3f4f6]" />
-        </div>
+        <PhoneFrame isCenter className="text-white bg-[#0c120e]">
+          <img
+            src="/images/sabana-home.jpg"
+            alt="Sabana Admin Dashboard"
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+        </PhoneFrame>
+
+        <PhoneFrame className="-ml-4 translate-y-2 text-white bg-[#0c120e]">
+          <img
+            src="/images/sabana-orders.jpg"
+            alt="Sabana Orders"
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+        </PhoneFrame>
       </div>
+    );
+  }
+
+  if (id === "scholarify") {
+    return (
+      <div className="relative flex h-[215px] w-full items-end justify-center overflow-hidden pt-2">
+        {/* Left: SNBT Score */}
+        <PhoneFrame className="-mr-4 translate-y-2 text-[#010101]">
+          <div className="p-2 text-left">
+            <div className="rounded-lg bg-[#eff6ff] p-1.5">
+              <div className="text-[7px] font-medium text-[#1d4ed8]">Skor UTBK</div>
+              <div className="text-sm font-bold text-[#010101]">742</div>
+            </div>
+            <div className="mt-1.5 space-y-1">
+              <div className="h-2 w-full rounded bg-[#e2e8f0]" />
+              <div className="h-2 w-4/5 rounded bg-[#e2e8f0]" />
+              <div className="h-8 w-full rounded-md bg-[#dbeafe]" />
+            </div>
+          </div>
+        </PhoneFrame>
+
+        {/* Center: Scholarify Main */}
+        <PhoneFrame isCenter className="text-[#010101]">
+          <div className="px-2.5 pt-1 text-left">
+            <div className="rounded-xl bg-[#008C8D] p-2 text-white">
+              <div className="text-[7px] opacity-80">TryOut SNBT #14</div>
+              <div className="mt-0.5 text-[10px] font-bold leading-tight">
+                Siap Tembus PTN Impian
+              </div>
+              <div className="mt-1.5 inline-block rounded-full bg-[#FF8A00] px-1.5 py-0.5 text-[7px] font-bold text-[#1f1100]">
+                Mulai Ujian
+              </div>
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-1.5">
+              <div className="rounded-lg bg-[#C0EBD7] p-1.5">
+                <div className="text-[10px] font-bold text-[#00585a]">7</div>
+                <div className="text-[6px] text-[#00585a]">Subtest</div>
+              </div>
+              <div className="rounded-lg bg-[#f3f4f6] p-1.5">
+                <div className="text-[10px] font-bold text-[#010101]">98%</div>
+                <div className="text-[6px] text-[#52525b]">Akurasi</div>
+              </div>
+            </div>
+            <div className="mt-2 h-8 rounded-lg border border-[#e9eaef] bg-[#f9fafa] p-1.5">
+              <div className="h-1.5 w-14 rounded bg-[#008C8D]/30" />
+              <div className="mt-1 h-1.5 w-20 rounded bg-black/10" />
+            </div>
+          </div>
+        </PhoneFrame>
+
+        {/* Right: Passing Grade */}
+        <PhoneFrame className="-ml-4 translate-y-2 text-[#010101]">
+          <div className="p-2 text-left">
+            <div className="text-[7px] font-bold text-[#010101]">Target PTN</div>
+            <div className="mt-1.5 space-y-1.5">
+              <div className="rounded-md bg-[#f3f4f6] p-1.5">
+                <div className="text-[7px] font-semibold">UGM · Teknik</div>
+                <div className="mt-0.5 h-1 w-full rounded bg-[#008C8D]" />
+              </div>
+              <div className="rounded-md bg-[#f3f4f6] p-1.5">
+                <div className="text-[7px] font-semibold">ITB · STEI</div>
+                <div className="mt-0.5 h-1 w-4/5 rounded bg-[#FF8A00]" />
+              </div>
+            </div>
+          </div>
+        </PhoneFrame>
+      </div>
+    );
+  }
+
+  if (id === "aira") {
+    return (
+      <div className="relative flex h-[215px] w-full items-end justify-center overflow-hidden pt-2">
+        {/* Left: Pricing */}
+        <PhoneFrame className="-mr-4 translate-y-2 text-[#010101]">
+          <div className="p-2 text-left">
+            <div className="text-[7px] font-bold">Daftar Harga</div>
+            <div className="mt-1.5 space-y-1">
+              <div className="flex justify-between rounded bg-[#fef3c7] px-1.5 py-1 text-[6px] font-semibold">
+                <span>Jas</span>
+                <span>Rp25k</span>
+              </div>
+              <div className="flex justify-between rounded bg-[#f3f4f6] px-1.5 py-1 text-[6px]">
+                <span>Gaun</span>
+                <span>Rp45k</span>
+              </div>
+              <div className="flex justify-between rounded bg-[#f3f4f6] px-1.5 py-1 text-[6px]">
+                <span>Sepatu</span>
+                <span>Rp30k</span>
+              </div>
+            </div>
+          </div>
+        </PhoneFrame>
+
+        {/* Center: Booking */}
+        <PhoneFrame isCenter className="text-[#010101]">
+          <div className="px-2.5 pt-1 text-left">
+            <div className="rounded-xl bg-[#1f2937] p-2 text-white">
+              <div className="text-[7px] text-amber-300">Aira Dry Cleaning</div>
+              <div className="mt-0.5 text-[10px] font-bold">Booking Pickup</div>
+              <div className="mt-1 text-[7px] text-white/75">Antar-jemput gratis</div>
+            </div>
+            <div className="mt-2 space-y-1.5">
+              <div className="flex items-center justify-between rounded-lg border border-[#e9eaef] px-2 py-1.5 text-[7px]">
+                <span className="font-semibold">Jadwal Jemput</span>
+                <span className="rounded bg-[#16a34a]/15 px-1 text-[#16a34a]">14:00</span>
+              </div>
+              <div className="flex items-center justify-between rounded-lg border border-[#e9eaef] px-2 py-1.5 text-[7px]">
+                <span className="font-semibold">Pembayaran</span>
+                <span className="font-bold">QRIS</span>
+              </div>
+              <div className="rounded-full bg-[#010101] py-1 text-center text-[7px] font-semibold text-white">
+                Konfirmasi Order
+              </div>
+            </div>
+          </div>
+        </PhoneFrame>
+
+        {/* Right: Map / Status */}
+        <PhoneFrame className="-ml-4 translate-y-2 text-[#010101]">
+          <div className="p-2 text-left">
+            <div className="text-[7px] font-bold">Status Cucian</div>
+            <div className="mt-1.5 rounded-lg bg-[#ecfdf5] p-1.5 text-[7px] font-semibold text-[#047857]">
+              Siap Diantar ✓
+            </div>
+            <div className="mt-1.5 h-14 rounded-lg bg-[#f3f4f6]" />
+          </div>
+        </PhoneFrame>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative flex h-[215px] w-full items-end justify-center overflow-hidden pt-2">
+      <PhoneFrame className="-mr-4 translate-y-2 text-[#010101]">
+        <div className="p-2 text-left">
+          <div className="rounded-lg bg-[#ede9fe] p-1.5 text-[7px] font-bold text-[#5b21b6]">
+            AI Bot 24/7
+          </div>
+          <div className="mt-1.5 space-y-1">
+            <div className="h-5 rounded-lg bg-[#f3f4f6]" />
+            <div className="ml-2 h-5 rounded-lg bg-[#5b21b6]/15" />
+          </div>
+        </div>
+      </PhoneFrame>
+
+      <PhoneFrame isCenter className="text-[#010101]">
+        <div className="px-2.5 pt-1 text-left">
+          <div className="rounded-xl bg-[#010101] p-2 text-white">
+            <div className="text-[7px] text-white/70">Custom Suite</div>
+            <div className="mt-0.5 text-[10px] font-bold">Web + AI + Pay</div>
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-1.5">
+            <div className="rounded-lg bg-[#f3f4f6] p-1.5">
+              <div className="text-[9px] font-bold">Midtrans</div>
+              <div className="text-[6px] text-[#52525b]">Auto Paid</div>
+            </div>
+            <div className="rounded-lg bg-[#ede9fe] p-1.5">
+              <div className="text-[9px] font-bold text-[#5b21b6]">WA AI</div>
+              <div className="text-[6px] text-[#5b21b6]">24/7 Reply</div>
+            </div>
+          </div>
+        </div>
+      </PhoneFrame>
+
+      <PhoneFrame className="-ml-4 translate-y-2 text-[#010101]">
+        <div className="p-2 text-left">
+          <div className="text-[7px] font-bold">Checkout</div>
+          <div className="mt-1.5 h-16 rounded-lg bg-[#f3f4f6]" />
+        </div>
+      </PhoneFrame>
     </div>
   );
 }
@@ -130,14 +296,12 @@ function LaurelStatCard({
       className="flex flex-col items-center justify-center rounded-2xl border border-[#e9eaef] bg-white px-4 py-6 text-center shadow-xs"
     >
       <div className="flex items-center gap-2 text-[#010101]">
-        {/* Left laurel leaf */}
         <svg viewBox="0 0 24 44" className="h-9 w-5 text-[#d4d4d8]" fill="currentColor">
           <path d="M18 40C10 34 6 24 8 12C10 18 12 24 16 28C13 21 12 13 15 5C9 12 5 22 7 33C8 37 12 40 18 40Z" />
         </svg>
         <span className="text-2xl font-semibold tracking-tight text-[#010101] sm:text-3xl">
           {value}
         </span>
-        {/* Right laurel leaf */}
         <svg viewBox="0 0 24 44" className="h-9 w-5 -scale-x-100 text-[#d4d4d8]" fill="currentColor">
           <path d="M18 40C10 34 6 24 8 12C10 18 12 24 16 28C13 21 12 13 15 5C9 12 5 22 7 33C8 37 12 40 18 40Z" />
         </svg>
@@ -149,37 +313,61 @@ function LaurelStatCard({
 
 export function Portfolio() {
   const { t } = useTranslation();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [dragX, setDragX] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const [cardTransforms, setCardTransforms] = useState<
+    { rotate: number; y: number; scale: number }[]
+  >(() => PROJECTS.map(() => ({ rotate: 0, y: 0, scale: 1 })));
   const [isDragging, setIsDragging] = useState(false);
-  const startXRef = useRef(0);
+  const dragStart = useRef({ x: 0, scrollLeft: 0 });
 
-  const stepTo = (nextIdx: number) => {
-    setActiveIndex(Math.max(0, Math.min(PROJECTS.length - 1, nextIdx)));
+  const updateArcTransforms = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const center = track.scrollLeft + track.clientWidth / 2;
+
+    const next = cardRefs.current.map((card) => {
+      if (!card) return { rotate: 0, y: 0, scale: 1 };
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const dist = (cardCenter - center) / 360;
+      const absDist = Math.abs(dist);
+      return {
+        rotate: Math.max(-10, Math.min(10, dist * 5.5)),
+        y: Math.min(28, Math.pow(absDist, 1.35) * 16),
+        scale: Math.max(0.9, 1 - absDist * 0.04),
+      };
+    });
+    setCardTransforms(next);
+  }, []);
+
+  useEffect(() => {
+    updateArcTransforms();
+    window.addEventListener("resize", updateArcTransforms);
+    return () => window.removeEventListener("resize", updateArcTransforms);
+  }, [updateArcTransforms]);
+
+  const scrollByCard = (dir: -1 | 1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.scrollBy({ left: dir * 360, behavior: "smooth" });
   };
 
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+  const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest("a, button")) return;
+    const track = trackRef.current;
+    if (!track) return;
     setIsDragging(true);
-    startXRef.current = e.clientX;
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    dragStart.current = { x: e.pageX, scrollLeft: track.scrollLeft };
   };
 
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
-    setDragX(e.clientX - startXRef.current);
+  const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDragging || !trackRef.current) return;
+    e.preventDefault();
+    const walk = (e.pageX - dragStart.current.x) * 1.35;
+    trackRef.current.scrollLeft = dragStart.current.scrollLeft - walk;
   };
 
-  const onPointerUp = () => {
-    if (!isDragging) return;
-    setIsDragging(false);
-    if (dragX < -60 && activeIndex < PROJECTS.length - 1) {
-      setActiveIndex((prev) => prev + 1);
-    } else if (dragX > 60 && activeIndex > 0) {
-      setActiveIndex((prev) => prev - 1);
-    }
-    setDragX(0);
-  };
+  const stopDrag = () => setIsDragging(false);
 
   return (
     <section id="work" className="overflow-hidden bg-[#fafafa] py-24 sm:py-32">
@@ -195,26 +383,24 @@ export function Portfolio() {
             {t("portfolio.title")}
           </h2>
 
-          {/* Controls + DRAG indicator */}
-          <div className="mt-6 flex items-center gap-3">
+          {/* Minimal Desktop Arrow Controls + Swipe Hint */}
+          <div className="mt-6 hidden items-center gap-3 sm:flex">
             <button
               type="button"
-              onClick={() => stepTo(activeIndex - 1)}
-              disabled={activeIndex === 0}
-              aria-label="Previous project"
-              className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#e9eaef] bg-white text-[#010101] transition-colors hover:bg-[#010101] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+              onClick={() => scrollByCard(-1)}
+              aria-label="Scroll projects left"
+              className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#e9eaef] bg-white text-[#010101] transition-colors hover:bg-[#010101] hover:text-white"
             >
               <ArrowLeftIcon className="size-4" />
             </button>
             <span className="rounded-full border border-[#e9eaef] bg-white px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[#52525b]">
-              DRAG ↔ {activeIndex + 1}/{PROJECTS.length}
+              SWIPE / DRAG ↔
             </span>
             <button
               type="button"
-              onClick={() => stepTo(activeIndex + 1)}
-              disabled={activeIndex === PROJECTS.length - 1}
-              aria-label="Next project"
-              className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#e9eaef] bg-white text-[#010101] transition-colors hover:bg-[#010101] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+              onClick={() => scrollByCard(1)}
+              aria-label="Scroll projects right"
+              className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#e9eaef] bg-white text-[#010101] transition-colors hover:bg-[#010101] hover:text-white"
             >
               <ArrowRightIcon className="size-4" />
             </button>
@@ -222,51 +408,31 @@ export function Portfolio() {
         </motion.div>
       </div>
 
-      {/* Curved Arc-Tilted Bright Pastel Card Deck matching Video 00:05–00:11 */}
+      {/* Native Horizontal Scroll + Touch Swipe + Mouse Drag + Arc Tilt */}
       <div
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
+        ref={trackRef}
+        onScroll={updateArcTransforms}
+        onMouseDown={onMouseDown}
+        onMouseMove={onMouseMove}
+        onMouseUp={stopDrag}
+        onMouseLeave={stopDrag}
         className={[
-          "relative mx-auto mt-12 flex h-[470px] w-full max-w-[1440px] items-center justify-center touch-pan-y sm:h-[510px]",
+          "mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pt-4 pb-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-12 sm:px-10 lg:px-[max(2rem,calc((100vw-1120px)/2))]",
           isDragging ? "cursor-grabbing select-none" : "cursor-grab",
         ].join(" ")}
       >
         {PROJECTS.map((project, idx) => {
-          const dragShift = dragX / 320;
-          const diff = idx - activeIndex + dragShift;
-          const absDiff = Math.abs(diff);
-
-          const translateX = diff * 340;
-          const translateY = Math.pow(absDiff, 1.35) * 28;
-          const rotate = diff * 7.5;
-          const scale = Math.max(0.84, 1 - absDiff * 0.065);
-          const opacity = absDiff > 2.2 ? 0 : Math.max(0.45, 1 - absDiff * 0.16);
-          const zIndex = 20 - Math.round(absDiff * 5);
-
+          const tf = cardTransforms[idx] ?? { rotate: 0, y: 0, scale: 1 };
           return (
-            <motion.article
+            <article
               key={project.id}
-              onClick={() => {
-                if (!isDragging && Math.abs(dragX) < 6 && idx !== activeIndex) {
-                  setActiveIndex(idx);
-                }
+              ref={(el) => {
+                cardRefs.current[idx] = el;
               }}
-              animate={{
-                x: translateX,
-                y: translateY,
-                rotate,
-                scale,
-                opacity,
+              style={{
+                transform: `translateY(${tf.y}px) rotate(${tf.rotate}deg) scale(${tf.scale})`,
               }}
-              transition={
-                isDragging
-                  ? { type: "tween", duration: 0 }
-                  : { type: "spring", stiffness: 260, damping: 26 }
-              }
-              style={{ zIndex }}
-              className={`absolute flex h-[430px] w-[308px] flex-col justify-between overflow-hidden rounded-[28px] border border-black/8 px-5 pt-6 pb-5 text-[#010101] shadow-xl sm:h-[465px] sm:w-[345px] ${project.cardGradient}`}
+              className={`relative flex h-[435px] w-[82vw] max-w-[345px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[28px] border border-black/8 px-5 pt-6 pb-5 text-[#010101] shadow-xl transition-transform duration-150 ease-out sm:h-[470px] sm:w-[345px] ${project.cardGradient}`}
             >
               {/* Top Red Broadcast Pill + White "Live Now" Pill */}
               <div className="flex flex-col items-center text-center">
@@ -276,7 +442,9 @@ export function Portfolio() {
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#010101] shadow-sm">
                     <span>Live Now</span>
-                    {project.isPrivate && <LockIcon className="size-2.5 text-[#52525b]" />}
+                    {project.isPrivate && (
+                      <LockIcon className="size-2.5 text-[#52525b]" />
+                    )}
                   </span>
                 </div>
 
@@ -289,20 +457,21 @@ export function Portfolio() {
                 </p>
               </div>
 
-              {/* Layered 3-Device UI Mockup + Floating White "View Product" Pill */}
+              {/* Realistic 3-Phone Layered Mockup + Bottom Fade + Floating "View Product" Pill */}
               <div className="relative mt-auto flex flex-col items-center">
-                <LayeredDeviceMockup
-                  title={t(project.nameKey)}
-                  metric={t(project.metricKey)}
-                  badge={project.badge}
-                  accent={project.accent}
+                <ProjectPhoneMockup id={project.id} />
+
+                {/* Soft bottom fade like ZenFamy card */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-14 bg-gradient-to-t from-white/80 via-white/35 to-transparent"
                 />
 
                 <a
                   href={project.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="orbix-shadow relative z-20 -mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-[#010101] transition-transform hover:scale-105"
+                  className="orbix-shadow relative z-20 -mt-9 inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-[#010101] transition-transform hover:scale-105"
                 >
                   <span>
                     {project.isCta ? t("pricing.cta") : t("portfolio.liveDemo")}
@@ -310,13 +479,13 @@ export function Portfolio() {
                   <SparklesIcon className="size-3.5" />
                 </a>
               </div>
-            </motion.article>
+            </article>
           );
         })}
       </div>
 
-      {/* Editorial Statement + 4 Laurel-Wreath Stat Cards matching Video 00:12–00:14 */}
-      <div className="mx-auto mt-20 max-w-4xl px-5 text-center sm:mt-24">
+      {/* Editorial Statement + 4 Laurel-Wreath Stat Cards */}
+      <div className="mx-auto mt-16 max-w-4xl px-5 text-center sm:mt-20">
         <motion.h3
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
