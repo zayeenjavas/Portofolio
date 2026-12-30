@@ -50,26 +50,24 @@ export function Hero() {
         id="home"
         className="relative flex min-h-[780px] flex-col items-center justify-center overflow-hidden bg-[#f3f4f6] px-5 pt-28 pb-28 text-center sm:min-h-[880px]"
       >
-        {/* Photorealistic Sunlit Meadow & Winding River Landscape with Scroll Parallax */}
+        {/* Full-bleed Bright Sky & Green Meadow Landscape (zero seam) */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,#dce8f5_0%,#edf2f7_45%,#f4f7f8_62%)]" />
-
           <motion.div
             style={{ y: meadowY }}
-            initial={{ scale: 1.08, opacity: 0.7 }}
+            initial={{ scale: 1.06, opacity: 0.85 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-x-0 bottom-0 h-[56%] w-full sm:h-[52%]"
+            className="absolute -inset-x-4 -top-8 bottom-0"
           >
             <img
-              src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1800&q=85&auto=format&fit=crop"
+              src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=1800&q=85&auto=format&fit=crop"
               alt=""
-              className="h-full w-full object-cover object-center"
+              className="h-full w-full object-cover object-bottom"
               loading="eager"
             />
-            {/* Top mist blend into sky */}
-            <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#eff4f8] via-[#eff4f8]/75 to-transparent" />
-            {/* Bottom fade into #fafafa */}
+            {/* Seamless bright cloudy sky wash over upper 62% for crisp text legibility */}
+            <div className="absolute inset-x-0 top-0 h-[68%] bg-[linear-gradient(180deg,#eef3f7_0%,rgba(238,243,247,0.92)_38%,rgba(241,245,248,0.72)_65%,transparent_100%)]" />
+            {/* Smooth bottom fade into #fafafa */}
             <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#fafafa] via-[#fafafa]/85 to-transparent" />
           </motion.div>
 
@@ -132,35 +130,39 @@ export function Hero() {
             {t("hero.subtitle")}
           </motion.p>
 
-          {/* 4. Rating / Trust Signal */}
+          {/* 4. Rating / Trust Signal (stacked reviews under stars like Orbix) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 flex items-center gap-2.5 text-sm font-medium text-[#010101]"
+            className="mt-6 flex items-center gap-2.5 text-[#010101]"
           >
-            <span className="flex size-6 items-center justify-center rounded-full bg-[#0f766e] text-xs font-bold text-white">
+            <span className="flex size-7 items-center justify-center rounded-full bg-[#0f766e] text-xs font-bold text-white">
               A
             </span>
-            <span className="font-semibold">{t("hero.ratingText")}</span>
-            <div className="flex items-center gap-0.5 text-[#ff6b35]">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <StarIcon key={i} className="size-4 fill-current" />
-              ))}
+            <span className="text-xl font-semibold tracking-tight">{t("hero.ratingText")}</span>
+            <div className="flex flex-col items-start">
+              <div className="flex items-center gap-0.5 text-[#ff6b35]">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <StarIcon key={i} className="size-3.5 fill-current" />
+                ))}
+              </div>
+              <span className="text-[11px] font-medium text-[#52525b]">
+                {t("hero.ratingSub")}
+              </span>
             </div>
-            <span className="text-xs text-[#52525b]">{t("hero.ratingSub")}</span>
           </motion.div>
 
-          {/* 5. Dual Pill CTAs */}
+          {/* 5. Dual Pill CTAs (compact centered pills like Orbix) */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 flex w-full max-w-xs flex-col items-center justify-center gap-3 sm:max-w-none sm:w-auto sm:flex-row"
+            className="mt-7 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
           >
             <a
               href="#pricing"
-              className="orbix-shadow inline-flex h-12 w-full items-center justify-center rounded-full bg-[#010101] px-7 text-sm font-medium text-white transition-transform hover:-translate-y-0.5 sm:w-auto"
+              className="orbix-shadow inline-flex h-12 w-[235px] items-center justify-center rounded-full bg-[#010101] px-7 text-sm font-medium text-white transition-transform hover:-translate-y-0.5 sm:w-auto"
             >
               {t("hero.ctaPrimary")}
             </a>
@@ -168,7 +170,7 @@ export function Hero() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
-              className="orbix-shadow inline-flex h-12 w-full items-center justify-center rounded-full border border-[#e9eaef] bg-white px-7 text-sm font-medium text-[#010101] transition-transform hover:-translate-y-0.5 sm:w-auto"
+              className="orbix-shadow inline-flex h-12 w-[235px] items-center justify-center rounded-full border border-[#e9eaef] bg-white px-7 text-sm font-medium text-[#010101] transition-transform hover:-translate-y-0.5 sm:w-auto"
             >
               {t("hero.ctaSecondary")}
             </a>
