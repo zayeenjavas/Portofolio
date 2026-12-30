@@ -175,62 +175,14 @@ function ProjectPhoneMockup({ id }: { id: string }) {
 
   if (id === "aira") {
     return (
-      <div className="relative flex h-[215px] w-full items-end justify-center overflow-hidden pt-2">
-        {/* Left: Pricing */}
-        <PhoneFrame className="-mr-4 translate-y-2 text-[#010101]">
-          <div className="p-2 text-left">
-            <div className="text-[7px] font-bold">Daftar Harga</div>
-            <div className="mt-1.5 space-y-1">
-              <div className="flex justify-between rounded bg-[#fef3c7] px-1.5 py-1 text-[6px] font-semibold">
-                <span>Jas</span>
-                <span>Rp25k</span>
-              </div>
-              <div className="flex justify-between rounded bg-[#f3f4f6] px-1.5 py-1 text-[6px]">
-                <span>Gaun</span>
-                <span>Rp45k</span>
-              </div>
-              <div className="flex justify-between rounded bg-[#f3f4f6] px-1.5 py-1 text-[6px]">
-                <span>Sepatu</span>
-                <span>Rp30k</span>
-              </div>
-            </div>
-          </div>
-        </PhoneFrame>
-
-        {/* Center: Booking */}
-        <PhoneFrame isCenter className="text-[#010101]">
-          <div className="px-2.5 pt-1 text-left">
-            <div className="rounded-xl bg-[#1f2937] p-2 text-white">
-              <div className="text-[7px] text-amber-300">Aira Dry Cleaning</div>
-              <div className="mt-0.5 text-[10px] font-bold">Booking Pickup</div>
-              <div className="mt-1 text-[7px] text-white/75">Antar-jemput gratis</div>
-            </div>
-            <div className="mt-2 space-y-1.5">
-              <div className="flex items-center justify-between rounded-lg border border-[#e9eaef] px-2 py-1.5 text-[7px]">
-                <span className="font-semibold">Jadwal Jemput</span>
-                <span className="rounded bg-[#16a34a]/15 px-1 text-[#16a34a]">14:00</span>
-              </div>
-              <div className="flex items-center justify-between rounded-lg border border-[#e9eaef] px-2 py-1.5 text-[7px]">
-                <span className="font-semibold">Pembayaran</span>
-                <span className="font-bold">QRIS</span>
-              </div>
-              <div className="rounded-full bg-[#010101] py-1 text-center text-[7px] font-semibold text-white">
-                Konfirmasi Order
-              </div>
-            </div>
-          </div>
-        </PhoneFrame>
-
-        {/* Right: Map / Status */}
-        <PhoneFrame className="-ml-4 translate-y-2 text-[#010101]">
-          <div className="p-2 text-left">
-            <div className="text-[7px] font-bold">Status Cucian</div>
-            <div className="mt-1.5 rounded-lg bg-[#ecfdf5] p-1.5 text-[7px] font-semibold text-[#047857]">
-              Siap Diantar ✓
-            </div>
-            <div className="mt-1.5 h-14 rounded-lg bg-[#f3f4f6]" />
-          </div>
-        </PhoneFrame>
+      <div className="relative flex h-[215px] w-full items-end justify-center overflow-hidden pt-4">
+        <div className="relative h-[196px] w-[92%] overflow-hidden rounded-t-[18px] border-[5px] border-b-0 border-[#141416] bg-white shadow-2xl">
+          <img
+            src="/images/aira-desktop.jpg"
+            alt="Aira Dry Cleaning & Laundry Desktop"
+            className="h-full w-full object-cover object-top"
+          />
+        </div>
       </div>
     );
   }
