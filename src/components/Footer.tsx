@@ -136,8 +136,8 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a href="#pricing" className="hover:text-[#010101]">
-                    {t("nav.pricing")}
+                  <a href="#faq" className="hover:text-[#010101]">
+                    {t("nav.faq")}
                   </a>
                 </li>
               </ul>

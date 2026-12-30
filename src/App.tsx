@@ -5,7 +5,6 @@ import { ProcessSection } from "@/components/ProcessSection";
 import { CaseStudiesSection } from "@/components/CaseStudiesSection";
 import { BrandMetricsSection } from "@/components/BrandMetricsSection";
 import { Services } from "@/components/Services";
-import { Pricing } from "@/components/Pricing";
 import { SupportPillarsSection } from "@/components/SupportPillarsSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { FaqSection } from "@/components/FaqSection";
@@ -24,7 +23,6 @@ function App() {
         <CaseStudiesSection />
         <BrandMetricsSection />
         <Services />
-        <Pricing />
         <SupportPillarsSection />
         <TestimonialsSection />
         <FaqSection />

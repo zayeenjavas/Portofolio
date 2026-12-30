@@ -80,7 +80,7 @@ export function BrandMetricsSection() {
 
             <div className="pt-6">
               <a
-                href="#pricing"
+                href="#contact"
                 className="orbix-shadow inline-flex h-10 items-center justify-center rounded-full bg-[#010101] px-5 text-xs font-medium text-white transition-transform hover:-translate-y-0.5"
               >
                 {t("brandMetrics.card2Cta")}

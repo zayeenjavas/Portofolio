@@ -39,7 +39,6 @@ export function FloatingDock() {
     { label: t("nav.services"), href: "#services" },
     { label: t("nav.work"), href: "#work", count: "3" },
     { label: t("nav.process"), href: "#process" },
-    { label: t("nav.pricing"), href: "#pricing" },
     { label: t("nav.faq"), href: "#faq" },
   ];
 

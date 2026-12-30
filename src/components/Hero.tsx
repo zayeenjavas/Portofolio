@@ -161,7 +161,7 @@ export function Hero() {
             className="mt-7 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
           >
             <a
-              href="#pricing"
+              href="#contact"
               className="orbix-shadow inline-flex h-12 w-[235px] items-center justify-center rounded-full bg-[#010101] px-7 text-sm font-medium text-white transition-transform hover:-translate-y-0.5 sm:w-auto"
             >
               {t("hero.ctaPrimary")}
@@ -206,7 +206,7 @@ export function Hero() {
 
           <div className="mt-8 flex justify-center">
             <a
-              href="#pricing"
+              href="#contact"
               className="orbix-shadow inline-flex h-12 items-center justify-center rounded-full bg-[#010101] px-7 text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
             >
               {t("value.cta")}

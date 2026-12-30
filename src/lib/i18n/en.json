@@ -6,7 +6,6 @@
     "services": "Services",
     "work": "Case Studies",
     "process": "Process",
-    "pricing": "Pricing",
     "faq": "FAQ",
     "bookCall": "Book a Call",
     "dropLine": "Drop a line"
@@ -26,7 +25,7 @@
   "value": {
     "title": "Get A Fullstack Product Partner For Less Than Hiring In-House",
     "subtitle": "Skip months of recruiting. Work directly with a dedicated fullstack developer who handles UI/UX, backend APIs, AI automation, and cloud deployment.",
-    "cta": "See pricing & availability",
+    "cta": "Check availability & contact",
     "socialsLabel": "Available on socials"
   },
   "process": {
@@ -62,9 +61,9 @@
     "card1Tag": "Fullstack Studio",
     "card1Val": "3+",
     "card1Label": "Live Production Apps Shipped",
-    "card2Title": "Simple pricing. No surprises.",
-    "card2Sub": "Fixed scope & transparent sprints.",
-    "card2Cta": "See pricing",
+    "card2Title": "Clear scope. No surprises.",
+    "card2Sub": "Transparent sprints & direct communication.",
+    "card2Cta": "Let's talk",
     "card3Val": "100%",
     "card3Label": "On-Time Delivery & Post-Launch Support"
   },
@@ -97,6 +96,9 @@
     "airaCat": "Service & Booking Flow",
     "airaDesc": "Modern digital storefront and online booking system — customers check pricing, pickup/delivery schedules, and outlet locations without manual chatting.",
     "airaMetric": "Automated Pickup Booking",
+    "customName": "Web + AI + Payment",
+    "customDesc": "Full digital suite: custom web app, AI chatbot, and integrated payment gateway.",
+    "customCta": "Start a Project",
     "liveDemo": "View Product",
     "repo": "Repository",
     "statement": "As A Fullstack Product Developer, I Go Beyond Making Websites Look Good. I Design And Engineer Products That Solve Real Problems And Drive Business Growth.",
@@ -123,24 +125,6 @@
     "s6Title": "Payment Gateway Integration",
     "s6Desc": "Seamless Midtrans & Xendit checkout flows for instant payments and automated order status updates.",
     "cta": "Get Started"
-  },
-  "pricing": {
-    "title": "Simple Pricing. No Surprises.",
-    "subtitle": "Transparent packages built for SMEs, founders, and growing digital businesses.",
-    "card1Tag": "STARTER",
-    "card1Title": "Landing Page",
-    "card1Subtitle": "Ideal for SMEs or personal brands launching a high-converting online presence.",
-    "card1Price": "From Rp 800.000",
-    "card2Tag": "MOST POPULAR",
-    "card2Title": "Company Profile / Store",
-    "card2Subtitle": "For established businesses ready for a sharper brand and structured catalog.",
-    "card2Price": "From Rp 2.000.000",
-    "card3Tag": "CUSTOM SUITE",
-    "card3Title": "Web + AI + Payment",
-    "card3Subtitle": "Full digital suite: custom web app, AI chatbot, and integrated payment gateway.",
-    "card3Price": "Custom Quote",
-    "cta": "Start a Project",
-    "disclaimer": "*Pricing may vary depending on feature complexity and project scope"
   },
   "testimonials": {
     "title": "What Founders & Clients Say About Working Together"

@@ -37,8 +37,8 @@ const PROJECTS = [
   },
   {
     id: "custom",
-    nameKey: "pricing.card3Title",
-    descKey: "pricing.card3Subtitle",
+    nameKey: "portfolio.customName",
+    descKey: "portfolio.customDesc",
     url: WHATSAPP_URL,
     cardGradient: "bg-gradient-to-b from-[#d2c8ff] via-[#eae4ff] to-[#f7f5ff]",
     isCta: true,
@@ -426,7 +426,7 @@ export function Portfolio() {
                   className="orbix-shadow relative z-20 -mt-9 inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-[#010101] transition-transform hover:scale-105"
                 >
                   <span>
-                    {project.isCta ? t("pricing.cta") : t("portfolio.liveDemo")}
+                    {project.isCta ? t("portfolio.customCta") : t("portfolio.liveDemo")}
                   </span>
                   <SparklesIcon className="size-3.5" />
                 </a>

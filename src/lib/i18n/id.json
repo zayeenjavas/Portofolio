@@ -6,7 +6,6 @@
     "services": "Layanan",
     "work": "Studi Kasus",
     "process": "Proses",
-    "pricing": "Paket",
     "faq": "FAQ",
     "bookCall": "Konsultasi",
     "dropLine": "Kirim Email"
@@ -26,7 +25,7 @@
   "value": {
     "title": "Partner Produk Fullstack Lebih Hemat dari Rekrut In-House",
     "subtitle": "Tanpa proses rekrutmen berbulan-bulan. Bekerja langsung dengan fullstack developer yang menangani UI/UX, backend API, otomasi AI, hingga deploy cloud.",
-    "cta": "Lihat paket & ketersediaan",
+    "cta": "Cek ketersediaan & kontak",
     "socialsLabel": "Tersedia di media sosial"
   },
   "process": {
@@ -62,9 +61,9 @@
     "card1Tag": "Fullstack Studio",
     "card1Val": "3+",
     "card1Label": "Aplikasi Live di Production",
-    "card2Title": "Harga jelas. Tanpa kejutan.",
-    "card2Sub": "Cakupan jelas & sprint transparan.",
-    "card2Cta": "Lihat paket",
+    "card2Title": "Cakupan jelas. Tanpa kejutan.",
+    "card2Sub": "Sprint transparan & komunikasi langsung.",
+    "card2Cta": "Hubungi saya",
     "card3Val": "100%",
     "card3Label": "Rilis Tepat Waktu & Dukungan Pasca-Launch"
   },
@@ -97,6 +96,9 @@
     "airaCat": "Layanan & Sistem Booking",
     "airaDesc": "Website bisnis dan sistem booking online — pelanggan bisa cek harga, jadwal pickup/delivery, dan lokasi tanpa chat manual.",
     "airaMetric": "Booking Pickup Otomatis",
+    "customName": "Web + AI + Payment",
+    "customDesc": "Transformasi digital penuh: web app custom, chatbot AI, dan payment gateway terintegrasi.",
+    "customCta": "Mulai Proyek",
     "liveDemo": "Lihat Produk",
     "repo": "Repo",
     "statement": "Sebagai Fullstack Product Developer, Saya Tidak Sekadar Membuat Tampilan Bagus. Saya Merancang dan Membangun Produk yang Menyelesaikan Masalah Nyata dan Mendorong Pertumbuhan Bisnis.",
@@ -123,24 +125,6 @@
     "s6Title": "Integrasi Payment Gateway",
     "s6Desc": "Alur checkout Midtrans & Xendit untuk pembayaran instan dan pembaruan status order otomatis.",
     "cta": "Mulai Sekarang"
-  },
-  "pricing": {
-    "title": "Harga Transparan. Tanpa Biaya Tersembunyi.",
-    "subtitle": "Paket fleksibel untuk UMKM, founder, dan bisnis digital yang sedang berkembang.",
-    "card1Tag": "STARTER",
-    "card1Title": "Landing Page",
-    "card1Subtitle": "Cocok untuk UMKM atau personal brand yang ingin tampil profesional secara online.",
-    "card1Price": "Mulai Rp 800.000",
-    "card2Tag": "PALING POPULER",
-    "card2Title": "Company Profile / Toko",
-    "card2Subtitle": "Untuk bisnis yang sudah berjalan dan butuh katalog atau profil lebih kredibel.",
-    "card2Price": "Mulai Rp 2.000.000",
-    "card3Tag": "CUSTOM SUITE",
-    "card3Title": "Web + AI + Payment",
-    "card3Subtitle": "Transformasi digital penuh: web app custom, chatbot AI, dan payment gateway terintegrasi.",
-    "card3Price": "Hubungi untuk Quote",
-    "cta": "Mulai Proyek",
-    "disclaimer": "*Harga dapat menyesuaikan kompleksitas fitur dan cakupan proyek"
   },
   "testimonials": {
     "title": "Kata Klien & Founder Tentang Kerja Sama Kami"
